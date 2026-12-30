@@ -63,11 +63,11 @@ public class TravelCard extends FrameLayout {
 
         LinearLayout wt = Ui.col(c);
         wt.setGravity(Gravity.CENTER_VERTICAL);
-        cond = Ui.text(c, "", 15, Palette.TX, true);
+        cond = Ui.text(c, "", 19, Palette.TX, true);
         wt.addView(cond);
-        detail = Ui.text(c, "", 11, Palette.TX, false);
-        detail.setAlpha(0.55f);
-        detail.setSingleLine(true);
+        detail = Ui.text(c, "", 14, Palette.TX, false);
+        detail.setAlpha(0.85f);
+        detail.setMaxLines(2);
         detail.setEllipsize(android.text.TextUtils.TruncateAt.END);
         wt.addView(detail, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, 0, 0, 3, 0, 0));
         weatherBox.addView(wt, Ui.lpm(0, LayoutParams.WRAP_CONTENT, 1f, 12, 0, 0, 0));
@@ -91,17 +91,17 @@ public class TravelCard extends FrameLayout {
             public void onClick(View v) {
                 if (listener != null) listener.onSearch();
             }
-        }), Ui.lp(0, 42, 1f));
+        }), Ui.lp(0, 53, 1f));
         chips.addView(chip(c, IconPaths.HOUSE, "回家", new OnClickListener() {
             public void onClick(View v) {
                 if (listener != null) listener.onHome();
             }
-        }), Ui.lpm(0, 42, 1f, 10, 0, 0, 0));
+        }), Ui.lpm(0, 53, 1f, 10, 0, 0, 0));
         chips.addView(chip(c, IconPaths.CASE, "公司", new OnClickListener() {
             public void onClick(View v) {
                 if (listener != null) listener.onCompany();
             }
-        }), Ui.lpm(0, 42, 1f, 10, 0, 0, 0));
+        }), Ui.lpm(0, 53, 1f, 10, 0, 0, 0));
         col.addView(chips, Ui.lp(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
     }
 
@@ -111,7 +111,7 @@ public class TravelCard extends FrameLayout {
         box.setBackground(Ui.chip());
         box.setOnClickListener(l);
         box.addView(Ui.icon(c, icon, 17, Palette.TX));
-        TextView t = Ui.text(c, label, 14, Palette.TX, false);
+        TextView t = Ui.text(c, label, 17, Palette.TX, false);
         box.addView(t, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 7, 0, 0, 0));
         return box;
     }

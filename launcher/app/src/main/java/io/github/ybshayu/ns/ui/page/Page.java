@@ -56,14 +56,14 @@ public abstract class Page extends FrameLayout {
         LinearLayout wrap = Ui.col(c);
         /* v2.4.4：内页头部（返回 + 标题 + 副标）整行去掉，内容直接贴到顶栏下面。
          * 60 = 顶栏高度，再留 12 的呼吸位；原来 136 会空出 76 的空白。 */
-        wrap.setPadding(30, 72, 30, 20 + DOCK_SPACE);
+        wrap.setPadding(30, 84, 30, 20 + DOCK_SPACE);
         addView(wrap, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         /* 头部 */
         LinearLayout head = Ui.row(c);
         head.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView back = Ui.text(c, "‹ 返回", 14, Palette.TX, false);
+        TextView back = Ui.text(c, "‹ 返回", 18, Palette.TX, false);
         back.setBackground(Ui.glass(12f, 0x0FFFFFFF, 0x28FFFFFF));
         back.setPadding(16, 8, 16, 8);
         back.setOnClickListener(new OnClickListener() {
@@ -76,13 +76,13 @@ public abstract class Page extends FrameLayout {
         title = Ui.text(c, titleText, 22, Palette.TX, true);
         head.addView(title, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 14, 0, 0, 0));
 
-        TextView sub = Ui.text(c, subText, 12, Palette.TX, false);
-        sub.setAlpha(0.5f);
+        TextView sub = Ui.text(c, subText, 15, Palette.TX, false);
+        sub.setAlpha(0.80f);
         head.addView(sub, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 12, 0, 0, 0));
 
         head.addView(Ui.spacer(c));
 
-        chip = Ui.text(c, "", 12, Palette.TX, false);
+        chip = Ui.text(c, "", 15, Palette.TX, false);
         chip.setAlpha(0.6f);
         chip.setVisibility(GONE);
         head.addView(chip, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 0, 0, 14, 0));
@@ -128,11 +128,11 @@ public abstract class Page extends FrameLayout {
         LinearLayout r = Ui.row(c);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(2, 11, 2, 11);
-        TextView k = Ui.text(c, key, 14, Palette.TX, false);
+        TextView k = Ui.text(c, key, 18, Palette.TX, false);
         k.setAlpha(0.75f);
         r.addView(k);
         r.addView(Ui.spacer(c));
-        TextView v = Ui.text(c, value, 14, valueColor, true);
+        TextView v = Ui.text(c, value, 18, valueColor, true);
         v.setSingleLine(true);
         v.setEllipsize(android.text.TextUtils.TruncateAt.END);
         r.addView(v);
@@ -157,7 +157,7 @@ public abstract class Page extends FrameLayout {
 
     /** 面板小标题。 */
     protected TextView panelTitle(Context c, String s) {
-        TextView t = Ui.text(c, s, 14, Palette.TX, true);
+        TextView t = Ui.text(c, s, 18, Palette.TX, true);
         t.setAlpha(0.6f);
         return t;
     }
@@ -165,10 +165,10 @@ public abstract class Page extends FrameLayout {
     /** 开关。 */
     protected View toggle(Context c, boolean on, View.OnClickListener l) {
         final FrameLayout sw = Ui.frame(c);
-        sw.setBackground(Ui.glass(13f, on ? Palette.GRN : 0x28FFFFFF, 0));
+        sw.setBackground(Ui.glass(16f, on ? Palette.GRN : 0x28FFFFFF, 0));
         final View knob = new View(c);
         knob.setBackground(Ui.oval(0xFFFFFFFF, 0));
-        sw.addView(knob, Ui.flpm(20, 20, Gravity.START | Gravity.CENTER_VERTICAL, 3, 0, 0, 0));
+        sw.addView(knob, Ui.flpm(26, 26, Gravity.START | Gravity.CENTER_VERTICAL, 3, 0, 0, 0));
         sw.setTag(on);
         if (l != null) sw.setOnClickListener(l);
         return sw;
@@ -176,7 +176,7 @@ public abstract class Page extends FrameLayout {
 
     /** 刷新开关外观。 */
     public static void setToggleState(View sw, boolean on) {
-        sw.setBackground(Ui.glass(13f, on ? Palette.GRN : 0x28FFFFFF, 0));
+        sw.setBackground(Ui.glass(16f, on ? Palette.GRN : 0x28FFFFFF, 0));
         View knob = ((FrameLayout) sw).getChildAt(0);
         FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) knob.getLayoutParams();
         p.gravity = (on ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL;
@@ -193,7 +193,7 @@ public abstract class Page extends FrameLayout {
 
     /** 通用 chip。 */
     protected View chip(Context c, String label, View.OnClickListener l) {
-        TextView t = Ui.text(c, label, 14, Palette.TX, false);
+        TextView t = Ui.text(c, label, 18, Palette.TX, false);
         t.setBackground(Ui.chip());
         t.setPadding(18, 11, 18, 11);
         t.setOnClickListener(l);

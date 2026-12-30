@@ -66,7 +66,7 @@ public class HomeScreen extends FrameLayout {
      * 原来 104 = Dock 底距 16 + Dock 高 72 + 间距 16，现在那 78px 还给三卡。 */
     private static final int CARDS_BOTTOM = 26;
     /* v2.0.0：三张卡的标题行已删除，卡片高度相应缩掉 24px，不保留标题占位。 */
-    private static final int CARDS_HEIGHT = 188;
+    private static final int CARDS_HEIGHT = 218;
 
     /**
      * v2.2.0：顶栏不再挂在 HomeScreen 里（进内页时整个 HomeScreen 会被 GONE，
@@ -83,8 +83,8 @@ public class HomeScreen extends FrameLayout {
     private static final float W_TRAVEL = 1.00f;
     /* v2.3.0：宽度动画从导航卡移植到**音乐卡**（用户要求保持同一套逻辑）。
      * 播放中 1.85、无播放 0.85，让出的宽度给应用卡，三卡总权重不变。 */
-    private static final float W_MUSIC_ACTIVE = 1.85f;
-    private static final float W_APP_ACTIVE = 0.62f;   // ≈2 个应用图标宽
+    private static final float W_MUSIC_ACTIVE = 1.72f;
+    private static final float W_APP_ACTIVE = 0.72f;   // ≈2 个应用图标宽
     private static final float W_MUSIC_IDLE = 0.85f;
     private static final float W_APP_IDLE = 1.40f;
 

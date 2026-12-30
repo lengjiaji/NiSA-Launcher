@@ -86,10 +86,10 @@ public class StatusBar extends FrameLayout {
     public StatusBar(Context c) {
         super(c);
         setLayoutParams(new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, 60));
+                FrameLayout.LayoutParams.MATCH_PARENT, 72));
         /* v2.7.21：左内边距 38→32，用于补偿图标热区从 40 放大到 52 后首个图标的视觉位移。
          * 净效果：**图标视觉中心一个像素都不动**，只是点击热区变大了。 */
-        setPadding(32, 0, 32, 0);
+        setPadding(20, 0, 20, 0);
 
         /* ---- 左：5 个图标 + 分隔线 + 定位 ----
          * v2.2.2：图标尺寸与间距按界面基准比例设置
@@ -104,7 +104,7 @@ public class StatusBar extends FrameLayout {
                 IconPaths.IMG, IconPaths.GEAR_FILL};
         /* 相框（IMG）保持描边：它内部有山形细节，实心会糊成一坨。 */
         final boolean[] filled = {true, true, false, true};
-        final int[] sizes = {26, 26, 26, 26};
+        final int[] sizes = {33, 33, 33, 33};
         final String[] titles = {"首页", "应用", "壁纸", "设置"};
         for (int i = 0; i < 4; i++) {
             final int idx = i;
@@ -145,15 +145,15 @@ public class StatusBar extends FrameLayout {
              * 中心距仍是 58 设计（52+6 = 40+18），所以**图标位置不变**；
              * 死区从 18 设计（≈27 实屏 px）降到 6 —— 原来点在两个图标中间完全没反应，
              * 这就是"要点好几次才跳"的主因。 */
-            left.addView(box, Ui.lpm(52, 52, 0, i == 0 ? 0 : 6, 0, 0, 0));
+            left.addView(box, Ui.lpm(58, 62, 0, i == 0 ? 0 : 6, 0, 0, 0));
         }
 
-        left.addView(separator(c), Ui.lpm(1, 22, 0, 16, 0, 16, 0));
+        left.addView(separator(c), Ui.lpm(1, 22, 0, 10, 0, 10, 0));
 
         /* 第 5 个：昼夜开关。显示当前状态（日=太阳 / 夜=月亮），点击翻转。 */
         FrameLayout dnBox = Ui.frame(c);
-        dayNightIcon = Ui.icon(c, SUN, 26, 0xFFFFD479);
-        dnBox.addView(dayNightIcon, Ui.flGravity(26, 26, Gravity.CENTER));
+        dayNightIcon = Ui.icon(c, SUN, 32, 0xFFFFD479);
+        dnBox.addView(dayNightIcon, Ui.flGravity(32, 32, Gravity.CENTER));
         dnBox.setContentDescription("切换昼夜");
         dnBox.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -162,20 +162,20 @@ public class StatusBar extends FrameLayout {
             }
         });
         addPressFeedback(dnBox);
-        left.addView(dnBox, Ui.lpm(52, 52, 0, 0, 0, 0, 0));
+        left.addView(dnBox, Ui.lpm(58, 62, 0, 0, 0, 0, 0));
 
-        left.addView(separator(c), Ui.lpm(1, 22, 0, 16, 0, 16, 0));
+        left.addView(separator(c), Ui.lpm(1, 22, 0, 10, 0, 10, 0));
 
         pinIcon = Ui.icon(c, PIN, 16, Palette.TX);
         pinIcon.setAlpha(0.9f);
         icons.add(pinIcon);
-        left.addView(pinIcon, Ui.lpm(16, 16, 0, 0, 0, 8, 0));
+        left.addView(pinIcon, Ui.lpm(20, 20, 0, 0, 0, 8, 0));
 
-        location = addText(c, left, "", 17, false);
+        location = addText(c, left, "", 21, false);
         location.setAlpha(0.95f);
         location.setSingleLine(true);
         location.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        location.setMaxWidth(180);
+        location.setMaxWidth(80);
         location.setVisibility(GONE);
 
         addView(left, Ui.flGravity(WRAP, WRAP, Gravity.START | Gravity.CENTER_VERTICAL));
@@ -183,8 +183,8 @@ public class StatusBar extends FrameLayout {
         /* ---- 中：时间 + 日期星期 ---- */
         LinearLayout mid = Ui.row(c);
         mid.setGravity(Gravity.CENTER_VERTICAL);
-        clock = addText(c, mid, "--:--", 29, true);
-        date = addText(c, mid, "", 19, false);
+        clock = addText(c, mid, "--:--", 34, true);
+        date = addText(c, mid, "", 22, false);
         date.setAlpha(0.9f);
         ((LinearLayout.LayoutParams) date.getLayoutParams()).leftMargin = 12;
         addView(mid, Ui.flGravity(WRAP, WRAP, Gravity.CENTER));
@@ -201,7 +201,7 @@ public class StatusBar extends FrameLayout {
         View dot = new View(c);
         dot.setBackground(Ui.oval(Palette.GRN, 0));
         capsule.addView(dot, Ui.lp(7, 7));
-        capsuleText = addText(c, capsule, "导航中", 13, true);
+        capsuleText = addText(c, capsule, "导航中", 16, true);
         ((LinearLayout.LayoutParams) capsuleText.getLayoutParams()).leftMargin = 7;
         right.addView(capsule, Ui.lpm(WRAP, WRAP, 0, 0, 0, 10, 0));
 
@@ -209,10 +209,10 @@ public class StatusBar extends FrameLayout {
         togglesPill = Ui.row(c);
         togglesPill.setGravity(Gravity.CENTER_VERTICAL);
         togglesPill.setBackground(Ui.glass(999f, 0x1AFFFFFF, 0x3DFFFFFF));
-        togglesPill.setPadding(16, 6, 16, 6);
+        togglesPill.setPadding(12, 10, 12, 10);
         for (int i = 0; i < toggles.length; i++) {
             toggles[i] = new Toggle(c, i);
-            togglesPill.addView(toggles[i], Ui.lpm(WRAP, WRAP, 0, i == 0 ? 0 : 16, 0, 0, 0));
+            togglesPill.addView(toggles[i], Ui.lpm(WRAP, WRAP, 0, i == 0 ? 0 : 12, 0, 0, 0));
         }
         right.addView(togglesPill, Ui.lpm(WRAP, WRAP, 0, 0, 0, 0, 0));
 
@@ -299,9 +299,9 @@ public class StatusBar extends FrameLayout {
             setOrientation(HORIZONTAL);
             setGravity(Gravity.CENTER_VERTICAL);
 
-            icon = Ui.icon(c, TOGGLE_ICONS[idx], 14, Palette.TX);
-            addView(icon, Ui.lpm(14, 14, 0, 0, 0, 6, 0));
-            label = Ui.text(c, TOGGLE_NAMES[idx], 13, Palette.TX, true);
+            icon = Ui.icon(c, TOGGLE_ICONS[idx], 18, Palette.TX);
+            addView(icon, Ui.lpm(18, 18, 0, 0, 0, 6, 0));
+            label = Ui.text(c, TOGGLE_NAMES[idx], 16, Palette.TX, true);
             addView(label, Ui.lpm(WRAP, WRAP, 0, 0, 0, 6, 0));
             dot = new View(c);
             addView(dot, Ui.lpm(5, 5, 0, 0, 0, 0, 0));

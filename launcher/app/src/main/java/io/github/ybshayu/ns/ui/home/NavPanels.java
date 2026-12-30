@@ -78,12 +78,12 @@ public class NavPanels extends FrameLayout {
         weatherBox.addView(weatherTop, Ui.lp(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout weatherSub = Ui.col(c);
         weatherSub.setGravity(Gravity.END);
-        weatherText = Ui.text(c, "", 18, Palette.TX, false);
+        weatherText = Ui.text(c, "", 22, Palette.TX, false);
         weatherText.setSingleLine(true);
         weatherText.setEllipsize(android.text.TextUtils.TruncateAt.END);
         weatherSub.addView(weatherText, Ui.lp(LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        weatherWind = Ui.text(c, "", 15, Palette.TX2, false);
+        weatherWind = Ui.text(c, "", 19, Palette.TX2, false);
         weatherWind.setSingleLine(true);
         weatherWind.setEllipsize(android.text.TextUtils.TruncateAt.END);
         weatherSub.addView(weatherWind, Ui.lpm(LinearLayout.LayoutParams.WRAP_CONTENT,

@@ -81,7 +81,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
         box.setPadding(18, 14, 18, 12);
         box.setBackground(Ui.glass(22f, Palette.card(), Palette.CARD_BD));
 
-        title = Ui.text(c, "快捷应用", 15, Palette.TX, true);
+        title = Ui.text(c, "快捷应用", 19, Palette.TX, true);
         title.setGravity(Gravity.CENTER);
         title.setAlpha(0.75f);
         box.addView(title, new LinearLayout.LayoutParams(
@@ -184,7 +184,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
             empty.setGravity(Gravity.CENTER);
             cell.addView(empty, Ui.flGravity(LayoutParams.MATCH_PARENT,
                     LayoutParams.MATCH_PARENT, Gravity.CENTER));
-            TextView hint = Ui.text(c, "长按设置", 11, Palette.TX, false);
+            TextView hint = Ui.text(c, "长按设置", 14, Palette.TX, false);
             hint.setAlpha(0.4f);
             hint.setGravity(Gravity.CENTER);
             cell.addView(hint, Ui.flpm(LayoutParams.MATCH_PARENT,
@@ -211,7 +211,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
             }
             col.addView(iconWrap, Ui.lp(64, 64));
 
-            TextView n = Ui.text(c, e.label, 13, Palette.TX, true);
+            TextView n = Ui.text(c, e.label, 16, Palette.TX, true);
             n.setSingleLine(true);
             n.setEllipsize(android.text.TextUtils.TruncateAt.END);
             n.setGravity(Gravity.CENTER);
@@ -273,9 +273,9 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
 
         LinearLayout head = Ui.row(c);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(Ui.text(c, "选择应用（第 " + (slot + 1) + " 格）", 18, Palette.TX, true));
+        head.addView(Ui.text(c, "选择应用（第 " + (slot + 1) + " 格）", 22, Palette.TX, true));
         head.addView(Ui.spacer(c));
-        TextView close = Ui.text(c, "取消", 14, Palette.TX, true);
+        TextView close = Ui.text(c, "取消", 18, Palette.TX, true);
         close.setBackground(Ui.glass(14f, 0x22FFFFFF, 0x33FFFFFF));
         close.setPadding(18, 8, 18, 8);
         close.setOnClickListener(new OnClickListener() {
@@ -322,7 +322,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
             inner.setGravity(Gravity.CENTER_VERTICAL);
             inner.addView(Ui.icon(c, IconPaths.TRASH, 26, 0xFFFF9A90), Ui.lp(28, 28));
             TextView rmTxt = Ui.text(c, "清空第 " + (pickingSlot + 1) + " 格（删除快捷应用）",
-                    16, 0xFFFF9A90, true);
+                    20, 0xFFFF9A90, true);
             inner.addView(rmTxt, Ui.lpm(LayoutParams.WRAP_CONTENT,
                     LayoutParams.WRAP_CONTENT, 0, 12, 0, 0, 0));
             rm.addView(inner, Ui.lpm(LayoutParams.WRAP_CONTENT,
@@ -347,7 +347,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
 
         List<AppRepo.Entry> all = repo.apps();
         if (all.isEmpty()) {
-            TextView empty = Ui.text(c, "没有可选的应用", 14, Palette.TX, false);
+            TextView empty = Ui.text(c, "没有可选的应用", 18, Palette.TX, false);
             empty.setAlpha(0.5f);
             list.addView(empty, Ui.lpm(LayoutParams.MATCH_PARENT,
                     LayoutParams.WRAP_CONTENT, 0, 0, 24, 0, 0));
@@ -374,7 +374,7 @@ public class QuickPanel extends FrameLayout implements AppRepo.Listener {
             }
             row.addView(iconWrap, Ui.lp(40, 40));
 
-            TextView n = Ui.text(c, e.label, 15, Palette.TX, true);
+            TextView n = Ui.text(c, e.label, 19, Palette.TX, true);
             n.setSingleLine(true);
             n.setEllipsize(android.text.TextUtils.TruncateAt.END);
             row.addView(n, Ui.lpm(0, LayoutParams.WRAP_CONTENT, 1f, 12, 0, 0, 0));

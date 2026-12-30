@@ -72,11 +72,11 @@ public class DockBar extends FrameLayout {
         mini.addView(album, Ui.lp(46, 46));
         LinearLayout mt = Ui.col(c);
         mt.setGravity(Gravity.CENTER_VERTICAL);
-        song = Ui.text(c, "未在播放", 14, Palette.TX, true);
+        song = Ui.text(c, "未在播放", 18, Palette.TX, true);
         song.setSingleLine(true);
         song.setEllipsize(android.text.TextUtils.TruncateAt.END);
         mt.addView(song);
-        artist = Ui.text(c, "", 11, Palette.TX, false);
+        artist = Ui.text(c, "", 14, Palette.TX, false);
         artist.setAlpha(0.55f);
         artist.setSingleLine(true);
         artist.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -128,7 +128,7 @@ public class DockBar extends FrameLayout {
         ((LinearLayout) musicGroup).addView(next, Ui.lpm(24, 24, 0, 12, 0, 0, 0));
         row.addView(musicGroup, Ui.lp(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT));
 
-        musicHint = Ui.text(c, "", 12, Palette.TX, false);
+        musicHint = Ui.text(c, "", 15, Palette.TX, false);
         musicHint.setAlpha(0.45f);
         musicHint.setVisibility(GONE);
         row.addView(musicHint, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 8, 0, 0, 0));
@@ -170,7 +170,7 @@ public class DockBar extends FrameLayout {
         box.setPadding(15, 9, 15, 9);
         box.setOnClickListener(l);
         box.addView(Ui.icon(c, icon, 16, Palette.TX), Ui.lp(16, 16));
-        TextView t = Ui.text(c, label, 14, Palette.TX, false);
+        TextView t = Ui.text(c, label, 18, Palette.TX, false);
         box.addView(t, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 7, 0, 0, 0));
         return box;
     }

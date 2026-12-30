@@ -130,7 +130,7 @@ public class MinimNavCard extends RoundedCard {
         dist = Ui.text(c, "", 34, MinimSkin.tx(), true);
         dist.setSingleLine(true);
         dist.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        roadName = Ui.text(c, "", 15, MinimSkin.tx2(), false);
+        roadName = Ui.text(c, "", 19, MinimSkin.tx2(), false);
         roadName.setSingleLine(true);
         roadName.setEllipsize(android.text.TextUtils.TruncateAt.END);
         textsCol.addView(dist);
@@ -142,7 +142,7 @@ public class MinimNavCard extends RoundedCard {
         speed = Ui.text(c, "0", 80, MinimSkin.tx(), true);
         speed.setSingleLine(true);
         spdWrap.addView(speed);
-        speedUnit = Ui.text(c, "km/h", 16, MinimSkin.tx2(), false);
+        speedUnit = Ui.text(c, "km/h", 20, MinimSkin.tx2(), false);
         spdWrap.addView(speedUnit, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 6, 0, 0, 0));
         nvMain.addView(spdWrap, Ui.lp(0, LayoutParams.WRAP_CONTENT, 1f));
 
@@ -153,7 +153,7 @@ public class MinimNavCard extends RoundedCard {
         laneRow.setIconSize(50f, 1f);
         laneRow.setVisibility(GONE);
         topCard.addView(laneRow, Ui.lp(LayoutParams.MATCH_PARENT, 58));
-        laneTip = Ui.text(c, "", 16, MinimSkin.acc(), true);
+        laneTip = Ui.text(c, "", 20, MinimSkin.acc(), true);
         laneTip.setGravity(Gravity.CENTER);
         laneTip.setSingleLine(true);
         laneTip.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -180,12 +180,12 @@ public class MinimNavCard extends RoundedCard {
 
         LinearLayout camSpeedCol = Ui.col(c);
         camSpeedCol.setGravity(Gravity.CENTER_HORIZONTAL);
-        camSpeedCol.addView(Ui.text(c, "当前车速", 12, MinimSkin.tx3(), false));
+        camSpeedCol.addView(Ui.text(c, "当前车速", 15, MinimSkin.tx3(), false));
         LinearLayout camSpeedRow = Ui.row(c);
         camSpeedRow.setGravity(Gravity.CENTER_VERTICAL);
         camSpeedVal = Ui.text(c, "--", 28, MinimSkin.tx(), true);
         camSpeedRow.addView(camSpeedVal);
-        camSpeedRow.addView(Ui.text(c, "km/h", 11, MinimSkin.tx3(), false),
+        camSpeedRow.addView(Ui.text(c, "km/h", 14, MinimSkin.tx3(), false),
                 Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 4, 0, 0, 0));
         camSpeedCol.addView(camSpeedRow);
         camPanel.addView(camSpeedCol, Ui.lpm(LayoutParams.WRAP_CONTENT,
@@ -193,12 +193,12 @@ public class MinimNavCard extends RoundedCard {
 
         LinearLayout camDistCol = Ui.col(c);
         camDistCol.setGravity(Gravity.CENTER_HORIZONTAL);
-        camDistCol.addView(Ui.text(c, "剩余距离", 12, MinimSkin.tx3(), false));
+        camDistCol.addView(Ui.text(c, "剩余距离", 15, MinimSkin.tx3(), false));
         LinearLayout camDistRow = Ui.row(c);
         camDistRow.setGravity(Gravity.CENTER_VERTICAL);
         camDistVal = Ui.text(c, "--", 28, MinimSkin.tx(), true);
         camDistRow.addView(camDistVal);
-        camDistRow.addView(Ui.text(c, "m", 11, MinimSkin.tx3(), false),
+        camDistRow.addView(Ui.text(c, "m", 14, MinimSkin.tx3(), false),
                 Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 4, 0, 0, 0));
         camDistCol.addView(camDistRow);
         camPanel.addView(camDistCol, Ui.lpm(LayoutParams.WRAP_CONTENT,
@@ -230,11 +230,11 @@ public class MinimNavCard extends RoundedCard {
                     0xFF323232));
         cjJy.setScaleType(ImageView.ScaleType.FIT_CENTER);
         cjBar.addView(cjJy, Ui.lpm(22, 22, 0, 0, 0, 0, 0));
-        cjRemain = Ui.text(c, "", 17, MinimSkin.tx(), true);
-        cjBar.addView(cjRemain, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 10, 0, 0, 0));
-        cjBar.addView(Ui.spacer(c));
-        cjEst = Ui.text(c, "", 17, MinimSkin.tx(), true);
-        cjBar.addView(cjEst);
+        cjRemain = Ui.text(c, "", 21, MinimSkin.tx(), true);
+        cjBar.addView(cjRemain, Ui.lpm(0, LayoutParams.WRAP_CONTENT, 1f, 10, 0, 0, 0));
+        cjEst = Ui.text(c, "", 21, MinimSkin.tx(), true);
+        cjEst.setGravity(Gravity.END);
+        cjBar.addView(cjEst, Ui.lp(0, LayoutParams.WRAP_CONTENT, 1f));
         ImageView exitIco = new ImageView(c);
         exitIco.setImageBitmap(io.github.ybshayu.ns.ui.Vec.minim(
                     io.github.ybshayu.ns.ui.IconPaths.CLOSE, 40,
@@ -274,7 +274,7 @@ public class MinimNavCard extends RoundedCard {
                 0xFF3A4A63, 0xFFD7DFEA));
         ico.setScaleType(ImageView.ScaleType.FIT_CENTER);
         b.addView(ico, Ui.lp(22, 22));
-        TextView t = Ui.text(c, label, 13, MinimSkin.tx(), false);
+        TextView t = Ui.text(c, label, 16, MinimSkin.tx(), false);
         b.addView(t, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0, 7, 0, 0, 0));
         b.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -311,12 +311,12 @@ public class MinimNavCard extends RoundedCard {
         speed.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(96));
         speedUnit.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(18));
         dist.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(40));
-        roadName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(17));
+        roadName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(21));
         uiSize(hldRow, LayoutParams.MATCH_PARENT, s(58));
         Ui.margin(hldRow, s(24), s(14), s(24), 0);
-        laneTip.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(16));
-        cjRemain.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(19));
-        cjEst.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(19));
+        laneTip.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(20));
+        cjRemain.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(22));
+        cjEst.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(22));
         uiSize(cjJy, s(24), s(24));
         camLimit.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, s(24));
         uiSize(camLimit, s(64), s(64));

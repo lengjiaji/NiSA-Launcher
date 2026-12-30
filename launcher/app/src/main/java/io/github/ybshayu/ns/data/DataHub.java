@@ -214,6 +214,7 @@ public final class DataHub {
     /** Bluetooth music, dual channel (A2DP broadcast + BTMusic binder). */
     public static final class Music {
         public String lyricLine = "";
+        public String previousLyric = "";
         public String title = "", artist = "", album = "";
         public long durationMs;
         public boolean playing;
@@ -790,6 +791,10 @@ public final class DataHub {
         if (src == curSource) return;     // 没变：什么都不做（避免无谓刷新）
 
         Music before = now;
+        synchronized (music) {
+            music.previousLyric = "";
+            lastLyricLine = "";
+        }
         curSource = src;
         if (SourceClient.isCallOrVoice(src)) naviVolumeBridge.reset("通话或语音接管 音源=" + src);
         switch (src) {
@@ -1187,6 +1192,7 @@ public final class DataHub {
     public void consumeLyricLine() {
         synchronized (music) {
             music.lyricLine = "";
+                music.previousLyric = "";
         }
     }
 
@@ -2367,6 +2373,8 @@ public final class DataHub {
             // v2.4.0: dedup independent of UI consumption - the same line
             // arrives on two channels and used to be appended twice
             if (line.equals(lastLyricLine)) return;
+            // Retain the previous distinct event even while the three-column page is hidden.
+            music.previousLyric = lastLyricLine;
             lastLyricLine = line;
             music.lyricLine = line;
             if (music.playing) {
@@ -2403,6 +2411,7 @@ public final class DataHub {
                 music.playedMs = 0;
                 music.trackStartMs = SystemClock.elapsedRealtime();
                 music.lyricLine = "";
+                music.previousLyric = "";
                 lastLyricLine = "";
                 fl().log("MUSIC", "切歌 → " + title
                         + (durationMs > 0 ? " 时长" + (durationMs / 1000) + "s" : ""));

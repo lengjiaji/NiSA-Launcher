@@ -69,7 +69,7 @@ public class ScenarioPage extends Page {
 
         LinearLayout head = Ui.row(c);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView t = Ui.text(c, s[0], 15, Palette.TX, true);
+        TextView t = Ui.text(c, s[0], 19, Palette.TX, true);
         head.addView(t);
         head.addView(Ui.spacer(c));
         switches[idx] = toggle(c, false, new OnClickListener() {
@@ -79,10 +79,10 @@ public class ScenarioPage extends Page {
                 if (prefs != null) prefs.setScenario(idx, on);
             }
         });
-        head.addView(switches[idx], Ui.lp(46, 26));
+        head.addView(switches[idx], Ui.lp(57, 32));
         box.addView(head, Ui.lp(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
-        TextView p = Ui.text(c, s[1], 12, Palette.TX, false);
+        TextView p = Ui.text(c, s[1], 15, Palette.TX, false);
         p.setAlpha(0.6f);
         p.setLineSpacing(0, 1.7f);
         /* v2.7.2（P1-7）：说明文字统一占 2 行 —— 原来「下班回家」多一行字把整行卡片撑高，
@@ -92,7 +92,7 @@ public class ScenarioPage extends Page {
 
         LinearLayout trig = Ui.row(c);
         for (int i = 2; i < s.length; i++) {
-            TextView tag = Ui.text(c, s[i], 11, Palette.TX, false);
+            TextView tag = Ui.text(c, s[i], 14, Palette.TX, false);
             tag.setAlpha(0.65f);
             tag.setBackground(Ui.glass(8f, 0x0FFFFFFF, 0x2EFFFFFF));
             tag.setPadding(10, 3, 10, 3);

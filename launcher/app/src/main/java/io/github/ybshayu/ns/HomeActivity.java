@@ -693,7 +693,7 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
 
         /* v2.2.0：顶栏加在内页之后 → 盖在内页之上；在 Dock 之前 → Dock 仍能点。
          * 这样主页（含极简页）和 5 个内页都常驻顶栏，不会再被 HomeScreen 的 GONE 带走。 */
-        stage.addView(statusBar, Ui.flpm(FrameLayout.LayoutParams.MATCH_PARENT, 60,
+        stage.addView(statusBar, Ui.flpm(FrameLayout.LayoutParams.MATCH_PARENT, 72,
                 Gravity.TOP, 0, 0, 0, 0));
 
         /* Dock：加在内页之后 → 盖在内页之上，任何页面都看得见、点得到。

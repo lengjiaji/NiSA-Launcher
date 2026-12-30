@@ -44,22 +44,22 @@ public class NavZone extends FrameLayout {
     private static final float S = 2f / 3f;
 
     /** 本项目状态栏高度；信息页内容从状态栏（72）下方开始。 */
-    private static final int TOP = 60;
+    private static final int TOP = 72;
 
     private static final int LEFT_X = (int) (40 * S);              // 27
-    private static final int LAMP_H = 75;
-    private static final int TOP_ROW_Y = TOP + (int) (24 * S);     // 76
-    private static final int NAV_Y = TOP + (int) (12 * S);         // 68
-    private static final int ROW2_Y = TOP + (int) (216 * S);       // 204
-    private static final int NAV_X = (int) (520 * S);              // 347
-    private static final int NAV_W = (int) (1360 * S);             // 907
-    private static final int NAV_H = (int) (204 * S);              // 136
-    private static final int LANE_W = (int) (480 * S);             // 320
+    private static final int LAMP_H = 86;
+    private static final int TOP_ROW_Y = TOP + 34;
+    private static final int NAV_Y = TOP + 44;
+    private static final int ROW2_Y = NAV_Y + 186;
+    private static final int NAV_X = 384;
+    private static final int NAV_W = 870;
+    private static final int NAV_H = 174;
+    private static final int LANE_W = 338;
 
-    private static final int TS_NAV_ACT = (int) (58 * S);          // 38
-    private static final int TS_NAV_DIST = (int) (32 * S);         // 21
-    private static final int TS_INFO = (int) (32 * S);             // 21
-    private static final int TS_LANE_TIP = (int) (32 * S);         // 21
+    private static final int TS_NAV_ACT = 44;
+    private static final int TS_NAV_DIST = 26;
+    private static final int TS_INFO = 25;
+    private static final int TS_LANE_TIP = 26;
 
     private final ImageView navIcon;
     /** v2.4.0：导航条整块（空闲时隐藏）。 */
@@ -95,13 +95,15 @@ public class NavZone extends FrameLayout {
         /* ---- 顶部右：大导航条（x520 y12 1360x204，图标框 128）---- */
         LinearLayout nav = Ui.row(c);
         nav.setGravity(Gravity.CENTER_VERTICAL);
+        nav.setBackground(Ui.glass(21f, 0x440C1F30, 0));
+        nav.setPadding(12, 0, 12, 0);
         FrameLayout navIconBox = Ui.frame(c);
         navIconBox.setBackground(Ui.glass((int) (34 * S), Palette.card(), Palette.CARD_BD));
         navIcon = new ImageView(c);
         navIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
         navIcon.setImageResource(IconAssets.hero(9));
-        navIconBox.addView(navIcon, Ui.flGravity((int) (84 * S), (int) (84 * S), Gravity.CENTER));
-        nav.addView(navIconBox, Ui.lpm((int) (128 * S), (int) (128 * S), 0, 0, 0,
+        navIconBox.addView(navIcon, Ui.flGravity(68, 68, Gravity.CENTER));
+        nav.addView(navIconBox, Ui.lpm(102, 102, 0, 0, 0,
                 (int) (26 * S), 0));
 
         navTxt = Ui.col(c);
@@ -142,10 +144,15 @@ public class NavZone extends FrameLayout {
         infoCard = Ui.shadowText(c, "", TS_INFO, Palette.TX, true);
         infoCard.setBackground(Ui.glass((int) (18 * S), 0x59FF3B30, Palette.RED));
         infoCard.setPadding((int) (30 * S), (int) (12 * S), (int) (30 * S), (int) (12 * S));
+        infoCard.setMaxWidth(838);
+        infoCard.setMaxLines(2);
+        infoCard.setEllipsize(android.text.TextUtils.TruncateAt.END);
         infoCard.setVisibility(GONE);
-        addView(infoCard, Ui.flpm(LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL,
-                0, ROW2_Y, 0, 0));
+        FrameLayout alerts = Ui.frame(c);
+        alerts.addView(infoCard, Ui.flGravity(LayoutParams.WRAP_CONTENT,
+                LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
+        addView(alerts, Ui.flpm(NAV_W, LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.START, NAV_X, ROW2_Y, 0, 0));
 
         laneBox = Ui.col(c);
         laneBox.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -159,10 +166,12 @@ public class NavZone extends FrameLayout {
 
         tmcBar = new TmcBarView(c);
         laneBox.addView(tmcBar, Ui.lpm(LinearLayout.LayoutParams.MATCH_PARENT,
-                (int) (44 * S), 0, (int) (10 * S), 0, 0, 0));
+                38, 0, (int) (10 * S), 0, 0, 0));
 
         laneTip = Ui.text(c, "", TS_LANE_TIP, Palette.TX, true);
-        laneTip.setAlpha(0.75f);
+        laneTip.setAlpha(0.94f);
+        laneTip.setMaxLines(2);
+        laneTip.setEllipsize(android.text.TextUtils.TruncateAt.END);
         laneBox.addView(laneTip, Ui.lpm(LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 0, (int) (6 * S), 0, 0, 0));
 

@@ -155,7 +155,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
         String[] names = {"全部", "用户应用", "系统应用"};
         for (int i = 0; i < names.length; i++) {
             final int idx = i;
-            TextView chip = Ui.text(c, names[i], 14, Palette.TX, true);
+            TextView chip = Ui.text(c, names[i], 18, Palette.TX, true);
             chip.setTag("cat" + i);
             chip.setPadding(20, 9, 20, 9);
             chip.setOnClickListener(new OnClickListener() {
@@ -260,7 +260,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
             } else {
                 msg = "没有找到可启动的应用";
             }
-            TextView empty = Ui.text(c, msg, 14, Palette.TX, false);
+            TextView empty = Ui.text(c, msg, 18, Palette.TX, false);
             empty.setAlpha(0.5f);
             empty.setGravity(Gravity.CENTER);
             grid.addView(empty, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT,
@@ -292,7 +292,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
         tile.setBackground(Ui.glass(18f,
                 sel ? 0x552E6BF0 : Palette.card(),
                 sel ? 0xFF2E6BF0 : (arrangeMode ? 0x66FFFFFF : Palette.CARD_BD)));
-        tile.setPadding(8, 16, 8, 16);
+        tile.setPadding(8, 10, 8, 10);
 
         LinearLayout col = Ui.col(c);
         col.setGravity(Gravity.CENTER);
@@ -307,23 +307,23 @@ public class AppsPage extends Page implements AppRepo.Listener {
             ImageView iv = new ImageView(c);
             iv.setImageDrawable(sysIcon);
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            iconWrap.addView(iv, Ui.flpm(34, 34, Gravity.CENTER, 0, 0, 0, 0));
+            iconWrap.addView(iv, Ui.flpm(42, 42, Gravity.CENTER, 0, 0, 0, 0));
         } else {
             IconView iv = Ui.icon(c, e.iconPath != null ? e.iconPath : IconPaths.GRID,
                     34, Palette.TX);
-            iconWrap.addView(iv, Ui.flGravity(34, 34, Gravity.CENTER));
+            iconWrap.addView(iv, Ui.flGravity(42, 42, Gravity.CENTER));
         }
-        col.addView(iconWrap, Ui.lp(50, 50));
+        col.addView(iconWrap, Ui.lp(60, 60));
 
-        TextView n = Ui.text(c, e.label, 13, Palette.TX, true);
+        TextView n = Ui.text(c, e.label, 16, Palette.TX, true);
         n.setSingleLine(true);
         n.setEllipsize(android.text.TextUtils.TruncateAt.END);
         n.setGravity(Gravity.CENTER);
         col.addView(n, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, 0, 0, 8, 0, 0));
 
         TextView d = Ui.text(c, e.desc != null && e.desc.length() > 0 ? e.desc : shortPkg(e.pkg),
-                11, Palette.TX, false);
-        d.setAlpha(0.45f);
+                14, Palette.TX, false);
+        d.setAlpha(0.78f);
         d.setGravity(Gravity.CENTER);
         d.setSingleLine(true);
         d.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -331,7 +331,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
 
         /* 编辑模式：右上角红色 × 直接隐藏。它是子 View，自己消费点击，不会触发换位。 */
         if (arrangeMode) {
-            TextView x = Ui.text(c, "×", 15, 0xFFFFFFFF, true);
+            TextView x = Ui.text(c, "×", 19, 0xFFFFFFFF, true);
             x.setGravity(Gravity.CENTER);
             x.setBackground(Ui.oval(0xFFB3261E, 0xFF05070A));
             x.setOnClickListener(new OnClickListener() {
@@ -503,7 +503,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
 
     private void buildArrangeFab() {
         Context c = getContext();
-        arrangeFab = Ui.text(c, "编辑", 15, Palette.TX, true);
+        arrangeFab = Ui.text(c, "编辑", 19, Palette.TX, true);
         arrangeFab.setGravity(Gravity.CENTER);
         arrangeFab.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -532,12 +532,12 @@ public class AppsPage extends Page implements AppRepo.Listener {
         arrangeBar.setBackground(Ui.glass(12f, 0x382E6BF0, 0x552E6BF0));
         arrangeBar.setPadding(16, 10, 12, 10);
 
-        arrangeHint = Ui.text(c, "", 13, Palette.TX, false);
+        arrangeHint = Ui.text(c, "", 16, Palette.TX, false);
         arrangeHint.setAlpha(0.85f);
         arrangeBar.addView(arrangeHint);
         arrangeBar.addView(Ui.spacer(c));
 
-        TextView hid = Ui.text(c, "已隐藏 0", 13, Palette.TX, true);
+        TextView hid = Ui.text(c, "已隐藏 0", 16, Palette.TX, true);
         hid.setTag("hid");
         hid.setBackground(Ui.glass(13f, 0x22FFFFFF, 0x33FFFFFF));
         hid.setPadding(14, 7, 14, 7);
@@ -549,7 +549,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
         arrangeBar.addView(hid, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
                 0, 0, 0, 0, 10));
 
-        TextView done = Ui.text(c, "完成", 13, 0xFFFFFFFF, true);
+        TextView done = Ui.text(c, "完成", 16, 0xFFFFFFFF, true);
         done.setBackground(Ui.glass(13f, 0xFF2E6BF0, 0));
         done.setPadding(16, 7, 16, 7);
         done.setOnClickListener(new OnClickListener() {
@@ -717,12 +717,12 @@ public class AppsPage extends Page implements AppRepo.Listener {
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(Ui.text(c, "已隐藏的应用", 20, Palette.TX, true));
         ArrayList<String> hid = prefs != null ? prefs.getHiddenApps() : new ArrayList<String>();
-        TextView cnt = Ui.text(c, hid.size() + " 个 · 恢复后放回网格末尾", 13, Palette.TX, false);
+        TextView cnt = Ui.text(c, hid.size() + " 个 · 恢复后放回网格末尾", 16, Palette.TX, false);
         cnt.setAlpha(0.5f);
         head.addView(cnt, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
                 0, 12, 0, 0, 0));
         head.addView(Ui.spacer(c));
-        TextView close = Ui.text(c, "关闭", 14, Palette.TX, true);
+        TextView close = Ui.text(c, "关闭", 18, Palette.TX, true);
         close.setBackground(Ui.glass(14f, 0x22FFFFFF, 0x33FFFFFF));
         close.setPadding(18, 8, 18, 8);
         close.setOnClickListener(new OnClickListener() {
@@ -736,7 +736,7 @@ public class AppsPage extends Page implements AppRepo.Listener {
 
         LinearLayout list = Ui.col(c);
         if (hid.isEmpty()) {
-            TextView empty = Ui.text(c, "没有隐藏的应用", 14, Palette.TX, false);
+            TextView empty = Ui.text(c, "没有隐藏的应用", 18, Palette.TX, false);
             empty.setAlpha(0.5f);
             list.addView(empty, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT,
                     0, 0, 24, 0, 0));
@@ -763,14 +763,14 @@ public class AppsPage extends Page implements AppRepo.Listener {
         row.setBackground(Ui.glass(12f, 0x14FFFFFF, 0x22FFFFFF));
         row.setPadding(18, 12, 14, 12);
 
-        row.addView(Ui.text(c, labelOf(pkg), 15, Palette.TX, true));
-        TextView sub = Ui.text(c, pkg, 11, Palette.TX, false);
+        row.addView(Ui.text(c, labelOf(pkg), 19, Palette.TX, true));
+        TextView sub = Ui.text(c, pkg, 14, Palette.TX, false);
         sub.setAlpha(0.35f);
         row.addView(sub, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
                 0, 12, 0, 0, 0));
         row.addView(Ui.spacer(c));
 
-        TextView restore = Ui.text(c, "恢复", 13, 0xFF7EE2A0, true);
+        TextView restore = Ui.text(c, "恢复", 16, 0xFF7EE2A0, true);
         restore.setBackground(Ui.glass(13f, 0x1A22C55E, 0x6622C55E));
         restore.setPadding(16, 7, 16, 7);
         restore.setOnClickListener(new OnClickListener() {

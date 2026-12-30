@@ -204,9 +204,9 @@ public class MusicCard extends LinearLayout {
         title.setTextSize(TypedValue.COMPLEX_UNIT_PX, on ? 17 : 21);
         artist.setTextSize(TypedValue.COMPLEX_UNIT_PX, on ? 12 : 13);
         /* 音源标签的显隐交给 update()（要看有没有音乐），这里不碰。 */
-        keys.getLayoutParams().height = on ? 46 : 56;
+        keys.getLayoutParams().height = on ? 56 : 68;
         keys.requestLayout();
-        int small = on ? 44 : 50, big = on ? 48 : 56;
+        int small = on ? 54 : 61, big = on ? 58 : 68;
         for (int i = 0; i < 3; i++) {
             IconView iv = (IconView) keyBox[i].getChildAt(0);
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) iv.getLayoutParams();

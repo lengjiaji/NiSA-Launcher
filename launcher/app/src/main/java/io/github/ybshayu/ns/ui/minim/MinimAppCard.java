@@ -118,7 +118,7 @@ public class MinimAppCard extends RoundedCard implements AppRepo.Listener {
         LinearLayout dateRow = Ui.row(c);
         dateRow.setGravity(Gravity.CENTER_VERTICAL);
         dateRow.addView(date);
-        location = Ui.text(c, "", 18, MinimSkin.tx2(), false);
+        location = Ui.text(c, "", 22, MinimSkin.tx2(), false);
         location.setSingleLine(true);
         location.setEllipsize(android.text.TextUtils.TruncateAt.END);
         location.setMaxWidth(100);
@@ -148,7 +148,7 @@ public class MinimAppCard extends RoundedCard implements AppRepo.Listener {
 
         LinearLayout mrow = Ui.row(c);
         mrow.setGravity(Gravity.CENTER_VERTICAL);
-        meta = Ui.text(c, "点天气可手动刷新", 18, MinimSkin.tx3(), false);
+        meta = Ui.text(c, "点天气可手动刷新", 22, MinimSkin.tx3(), false);
         meta.setSingleLine(true);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         meta.setPadding(0, 4, 0, 4);
@@ -161,7 +161,7 @@ public class MinimAppCard extends RoundedCard implements AppRepo.Listener {
          * 原来用“meta + spacer + update”，卡片稍窄时 meta 会被挤出卡片左缘
          * （换槽后看到的“北”字缺失就是这条路径）。 */
         mrow.addView(meta, Ui.lp(0, LayoutParams.WRAP_CONTENT, 1f));
-        update = Ui.text(c, "", 18, MinimSkin.tx3(), false);
+        update = Ui.text(c, "", 22, MinimSkin.tx3(), false);
         update.setSingleLine(true);
         update.setEllipsize(android.text.TextUtils.TruncateAt.END);
         mrow.addView(update);
@@ -425,7 +425,7 @@ public class MinimAppCard extends RoundedCard implements AppRepo.Listener {
     private View tile(Context c, final AppRepo.Entry e, int tileW) {
         LinearLayout box = Ui.col(c);
         box.setGravity(Gravity.CENTER);
-        box.setPadding(4, 8, 4, 8);
+        box.setPadding(4, 4, 4, 4);
         box.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 if (listener != null) listener.onApp(e);
@@ -439,17 +439,17 @@ public class MinimAppCard extends RoundedCard implements AppRepo.Listener {
             ImageView iv = new ImageView(c);
             iv.setImageDrawable(sys);
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            iconWrap.addView(iv, Ui.flGravity(44, 44, Gravity.CENTER));
+            iconWrap.addView(iv, Ui.flGravity(52, 52, Gravity.CENTER));
         } else {
             /* v1.9.30：加载中的占位图用应用名首字，比通用线条图标更容易辨认。 */
             TextView ph = Ui.text(c,
                     e.label != null && e.label.length() > 0 ? e.label.substring(0, 1) : "?",
                     22, MinimSkin.tx2(), true);
             ph.setGravity(Gravity.CENTER);
-            iconWrap.addView(ph, Ui.flGravity(44, 44, Gravity.CENTER));
+            iconWrap.addView(ph, Ui.flGravity(52, 52, Gravity.CENTER));
         }
-        box.addView(iconWrap, Ui.lp((int) (50 * sc), (int) (50 * sc)));
-        TextView t = Ui.text(c, e.label, (int) (11 * sc), MinimSkin.tx2(), false);
+        box.addView(iconWrap, Ui.lp((int) (57 * sc), (int) (57 * sc)));
+        TextView t = Ui.text(c, e.label, (int) (14 * sc), MinimSkin.tx2(), false);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         t.setMaxWidth(Math.max(40, tileW - 14));

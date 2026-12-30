@@ -84,13 +84,13 @@ public class NetDiagOverlay extends FrameLayout {
         LinearLayout head = Ui.row(c);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(Ui.text(c, "网络诊断", 20, Palette.TX, true));
-        TextView hint = Ui.text(c, "车机是定向流量，这页用来看哪一层被拦", 11, Palette.TX, false);
+        TextView hint = Ui.text(c, "车机是定向流量，这页用来看哪一层被拦", 14, Palette.TX, false);
         hint.setAlpha(0.45f);
         head.addView(hint, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
                 0, 12, 0, 0, 0));
         head.addView(Ui.spacer(c));
 
-        TextView again = Ui.text(c, "重新诊断", 14, Palette.TX, true);
+        TextView again = Ui.text(c, "重新诊断", 18, Palette.TX, true);
         again.setBackground(Ui.glass(13f, 0x3D4DA3FF, Palette.ACC));
         again.setPadding(20, 10, 20, 10);
         again.setOnClickListener(new OnClickListener() {
@@ -104,7 +104,7 @@ public class NetDiagOverlay extends FrameLayout {
         /* 诊断结果除了上屏，还会写进飞行日志（NET 标签）。
          * 这里加一个"落盘"按钮：mark() 会立刻 flush + 镜像 U 盘，
          * 用户拔 U 盘就能把结果带走，不用拍照。 */
-        TextView save = Ui.text(c, "落盘到日志", 14, Palette.TX, false);
+        TextView save = Ui.text(c, "落盘到日志", 18, Palette.TX, false);
         save.setBackground(Ui.glass(12f, 0x0FFFFFFF, 0x28FFFFFF));
         save.setPadding(18, 10, 18, 10);
         save.setOnClickListener(new OnClickListener() {
@@ -119,7 +119,7 @@ public class NetDiagOverlay extends FrameLayout {
         head.addView(save, Ui.lpm(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
                 0, 12, 0, 0, 0));
 
-        TextView close = Ui.text(c, "关闭", 14, Palette.TX, false);
+        TextView close = Ui.text(c, "关闭", 18, Palette.TX, false);
         close.setBackground(Ui.glass(12f, 0x0FFFFFFF, 0x28FFFFFF));
         close.setPadding(18, 10, 18, 10);
         close.setOnClickListener(new OnClickListener() {

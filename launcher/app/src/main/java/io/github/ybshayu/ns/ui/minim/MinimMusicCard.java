@@ -47,7 +47,7 @@ public class MinimMusicCard extends RoundedCard {
     private final TextView lyric;
     private final ScrollView lyricScroll;
     /** 歌词基准字号；长内容会自动缩小到 16px，再长则由 ScrollView 滚动完整查看。 */
-    private static final float LYRIC_PX = 34f;
+    private static final float LYRIC_PX = 41f;
     private float lyricBase = LYRIC_PX;
     private String lastLyricText;
     /* v1.9.29：增量更新缓存。原来每秒重建音源芯片背景、重设进度 LayoutParams、
@@ -92,11 +92,11 @@ public class MinimMusicCard extends RoundedCard {
         head.addView(coverBox, Ui.lp(88, 88));
 
         LinearLayout texts = Ui.col(c);
-        title = Ui.text(c, "未在播放", 19, MinimSkin.tx(), true);
+        title = Ui.text(c, "未在播放", 24, MinimSkin.tx(), true);
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         texts.addView(title);
-        artist = Ui.text(c, "—", 14, MinimSkin.tx2(), false);
+        artist = Ui.text(c, "—", 18, MinimSkin.tx2(), false);
         artist.setSingleLine(true);
         artist.setEllipsize(android.text.TextUtils.TruncateAt.END);
         texts.addView(artist, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, 0, 0, 4, 0, 0));
@@ -105,7 +105,7 @@ public class MinimMusicCard extends RoundedCard {
          * v2.8.0 起 USB 和收音机都接了真实数据，三个芯片恢复，当前音源高亮。 */
         String[] tagNames = {"蓝牙", "USB", "FM"};
         for (int i = 0; i < tagNames.length; i++) {
-            TextView t = Ui.text(c, tagNames[i], 10, MinimSkin.tx3(), false);
+            TextView t = Ui.text(c, tagNames[i], 12, MinimSkin.tx3(), false);
             t.setBackground(Ui.glass(8f, MinimSkin.chipFill(false), MinimSkin.chipBrd(false)));
             t.setPadding(9, 2, 9, 2);
             srcTags[i] = t;
@@ -124,9 +124,9 @@ public class MinimMusicCard extends RoundedCard {
         col.addView(prog, Ui.lpm(LayoutParams.MATCH_PARENT, 5, 0, 0, 14, 0, 4));
 
         LinearLayout time = Ui.row(c);
-        time.addView(cur = Ui.text(c, "0:00", 10, MinimSkin.tx3(), false));
+        time.addView(cur = Ui.text(c, "0:00", 12, MinimSkin.tx3(), false));
         time.addView(Ui.spacer(c));
-        time.addView(dur = Ui.text(c, "0:00", 10, MinimSkin.tx3(), false));
+        time.addView(dur = Ui.text(c, "0:00", 12, MinimSkin.tx3(), false));
         col.addView(time, Ui.lp(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         /* ---- 歌词（v1.9.23：大字号 + 多行 + 自适应/滚动，保证完整显示） ---- */
@@ -145,21 +145,21 @@ public class MinimMusicCard extends RoundedCard {
         LinearLayout ctl = Ui.row(c);
         ctl.setGravity(Gravity.CENTER);
         prevIco = ctlBtn(c, io.github.ybshayu.ns.ui.IconPaths.PREV, 0);
-        ctl.addView(prevIco, Ui.lp(44, 44));
+        ctl.addView(prevIco, Ui.lp(54, 54));
         FrameLayout play = Ui.frame(c);
         playIco = new ImageView(c);
         playIco.setImageBitmap(Vec.minim(io.github.ybshayu.ns.ui.IconPaths.PLAY,
-                26, 0xFF323232, 0xFFFFFFFF));
+                32, 0xFF323232, 0xFFFFFFFF));
         playIco.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        play.addView(playIco, Ui.flGravity(26, 26, Gravity.CENTER));
+        play.addView(playIco, Ui.flGravity(32, 32, Gravity.CENTER));
         play.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 if (listener != null) listener.onToggle();
             }
         });
-        ctl.addView(play, Ui.lpm(54, 54, 0, 18, 0, 18, 0));
+        ctl.addView(play, Ui.lpm(64, 64, 0, 18, 0, 18, 0));
         nextIco = ctlBtn(c, io.github.ybshayu.ns.ui.IconPaths.NEXT, 1);
-        ctl.addView(nextIco, Ui.lp(44, 44));
+        ctl.addView(nextIco, Ui.lp(54, 54));
         col.addView(ctl, Ui.lpm(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, 0, 0, 0, 0, 4));
     }
 
@@ -168,9 +168,9 @@ public class MinimMusicCard extends RoundedCard {
         FrameLayout b = Ui.frame(c);
         b.setBackground(Ui.oval(MinimSkin.chipFill(false), MinimSkin.chipBrd(false)));
         ImageView ico = new ImageView(c);
-        ico.setImageBitmap(Vec.minim(path, 22, 0xFF323232, 0xFFFFFFFF));
+        ico.setImageBitmap(Vec.minim(path, 27, 0xFF323232, 0xFFFFFFFF));
         ico.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        b.addView(ico, Ui.flGravity(22, 22, Gravity.CENTER));
+        b.addView(ico, Ui.flGravity(27, 27, Gravity.CENTER));
         b.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 if (listener == null) return;
@@ -190,8 +190,8 @@ public class MinimMusicCard extends RoundedCard {
         expanded = exp;
         sc = exp ? 1.22f : 1f;
         coverBox.setLayoutParams(Ui.lp((int) (88 * sc), (int) (88 * sc)));
-        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 19 * sc);
-        artist.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 14 * sc);
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 24 * sc);
+        artist.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 18 * sc);
         lyricBase = LYRIC_PX * sc;
         lyric.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, lyricBase);
         fitLyric();
@@ -257,9 +257,16 @@ public class MinimMusicCard extends RoundedCard {
                 : src == 2 ? "USB · 未在播放" : "蓝牙音乐 · 未连接";
         else if (ly.length() > 0) ltxt = m.playing ? ly : "已暂停 · " + ly;
         else ltxt = m.playing ? "正在播放" : "已暂停";
-        if (!ltxt.equals(lastLyricText)) {
-            lastLyricText = ltxt;
-            lyric.setText(ltxt);
+        String prior = live && ly.length() > 0 ? m.previousLyric : "";
+        String display = prior.isEmpty() ? ltxt : prior + "\n" + ltxt;
+        if (!display.equals(lastLyricText)) {
+            lastLyricText = display;
+            android.text.SpannableString lines = new android.text.SpannableString(display);
+            if (!prior.isEmpty()) {
+                lines.setSpan(new android.text.style.RelativeSizeSpan(0.65f), 0, prior.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                lines.setSpan(new android.text.style.ForegroundColorSpan(MinimSkin.tx2()), 0, prior.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            lyric.setText(lines);
             fitLyric();
         }
 
@@ -268,7 +275,7 @@ public class MinimMusicCard extends RoundedCard {
             playIco.setImageBitmap(Vec.minim(
                     m.playing ? io.github.ybshayu.ns.ui.IconPaths.PAUSE
                               : io.github.ybshayu.ns.ui.IconPaths.PLAY,
-                    26, 0xFF323232, 0xFFFFFFFF));
+                    32, 0xFF323232, 0xFFFFFFFF));
         }
     }
 

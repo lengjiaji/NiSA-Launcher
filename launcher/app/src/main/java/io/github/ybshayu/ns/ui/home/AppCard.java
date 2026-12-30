@@ -197,14 +197,14 @@ public class AppCard extends FrameLayout implements AppRepo.Listener {
             ImageView iv = new ImageView(c);
             iv.setImageDrawable(sysIcon);
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            iconWrap.addView(iv, Ui.flpm(62, 62, Gravity.CENTER, 0, 0, 0, 0));
+            iconWrap.addView(iv, Ui.flpm(76, 76, Gravity.CENTER, 0, 0, 0, 0));
         } else {
             IconView iv = Ui.icon(c, e.iconPath != null ? e.iconPath : IconPaths.GRID, 46, Palette.TX);
-            iconWrap.addView(iv, Ui.flGravity(62, 62, Gravity.CENTER));
+            iconWrap.addView(iv, Ui.flGravity(76, 76, Gravity.CENTER));
         }
-        box.addView(iconWrap, Ui.lp(72, 72));
+        box.addView(iconWrap, Ui.lp(82, 82));
 
-        TextView t = Ui.text(c, e.label, 12, Palette.TX, fav);
+        TextView t = Ui.text(c, e.label, 15, Palette.TX, fav);
         t.setAlpha(fav ? 0.9f : 0.65f);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
