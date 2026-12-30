@@ -276,8 +276,9 @@ public class NavZone extends FrameLayout {
             navRemain.setVisibility(navigating && rt.length() > 0 ? VISIBLE : GONE);
         }
 
-        /* ---- 以下四项与导航条无关：无论导航条显不显示，每帧都要跑 ---- */
-        setInfoCard(cameraTip(hub));
+        /* ---- 以下各项与导航条无关：无论导航条显不显示，每帧都要跑 ---- */
+        /* L1.1：隐藏主屏幕/信息页中部的车速与电子眼红底浮窗。 */
+        setInfoCard(null);
         updateLanes(hub);
         updateLamp(hub);
         updateTmc(hub, navigating);

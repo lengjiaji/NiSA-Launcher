@@ -140,12 +140,21 @@ public final class DataHub {
         public long updatedMs;
 
         public boolean fresh() {
-            return SystemClock.elapsedRealtime() - updatedMs < 60000;
+            return updatedMs > 0 && SystemClock.elapsedRealtime() - updatedMs < 180000;
         }
     }
 
     /** 10001 navigation guide (also delivered while cruising). */
     public static final class Guide {
+        private static final long ROUTE_HOLD_ALIVE_MS = 600000L;
+        private static final long ROUTE_HOLD_STATIONARY_MS = 300000L;
+        private final DataHub owner;
+        public Guide() {
+            this(null);
+        }
+        Guide(DataHub owner) {
+            this.owner = owner;
+        }
         public volatile long amapGeneration; // 仅在更换高德安装包时改变，短暂断流不影响它
         public String curRoad = "";
         public String nextRoad = "";
@@ -164,14 +173,28 @@ public final class DataHub {
             return updatedMs > 0 && SystemClock.elapsedRealtime() - updatedMs < 30000;
         }
         public boolean hasRoute() {
-            return fresh() && routePresent(routeRemainDis, routeAllDis, routeRemainTime,
-                    icon, segRemainDis, nextRoad);
+            if (updatedMs <= 0 || !routePresent(routeRemainDis, routeAllDis, routeRemainTime,
+                    icon, segRemainDis, nextRoad)) {
+                return false;
+            }
+            long now = SystemClock.elapsedRealtime();
+            long age = now - updatedMs;
+            if (age < 0) return false;
+            if (age < 30000L) return true;
+            if (owner != null && owner.car.updatedMs > 0 && !owner.car.acc) return false;
+            boolean amapAlive = cruiseActive() || cruiseRoadFresh()
+                    || (owner != null && owner.amapRecentlyAlive(now));
+            if (amapAlive && age < ROUTE_HOLD_ALIVE_MS) return true;
+            boolean stationary = owner != null
+                    ? owner.isVehicleStationary()
+                    : (curSpeed >= 0 && curSpeed < 3);
+            return stationary && age < ROUTE_HOLD_STATIONARY_MS;
         }
         private static boolean routePresent(int distance, int total, int time, int icon,
                                             int segment, String next) {
             if (distance > 0) return true;
             if (icon <= 0 || icon == 15) return false;
-            return total > 0 || (distance < 0 && (time > 0 || (segment > 0 && n(next).length() > 0)));
+            return total > 0 || (distance < 0 && (time > 0 || (segment >= 0 && n(next).length() > 0)));
         }
         public String currentRoad() {
             if (cruiseRoadFresh() && cruiseRoad.length() > 0
@@ -368,7 +391,7 @@ public final class DataHub {
 
     public final TrafficLight tl = new TrafficLight();
     public final Tmc tmc = new Tmc();
-    public final Guide guide = new Guide();
+    public final Guide guide = new Guide(this);
     public volatile Lane[] lanes = new Lane[0];
     /** v1.9.29：车道帧到达时的引导段快照（见 {@link #laneLive(boolean)}）。 */
     public volatile String laneCurRoad = "", laneNextRoad = "";
@@ -2285,6 +2308,17 @@ public final class DataHub {
      * 另一个不显示（最典型：退出导航后信息页还挂着 2 分钟旧车道）。
      * 判据收到这里，页面只管画。
      * ------------------------------------------------------------------ */
+
+    boolean amapRecentlyAlive(long now) {
+        return (lastAmapFrameAt > 0 && now - lastAmapFrameAt < 60000L)
+                || tl.fresh()
+                || tmc.fresh();
+    }
+
+    boolean isVehicleStationary() {
+        if (car.updatedMs > 0 && car.speed >= 0) return car.speed < 3;
+        return guide.curSpeed >= 0 && guide.curSpeed < 3;
+    }
 
     public static final int NAV_IDLE = 0, NAV_ROUTE = 1, NAV_CRUISE = 2;
 

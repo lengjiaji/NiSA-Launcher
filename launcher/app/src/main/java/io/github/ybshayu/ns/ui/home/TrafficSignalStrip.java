@@ -71,7 +71,7 @@ public class TrafficSignalStrip extends View {
              * 显示方向。**不用 60073 的 dir 字段**：六份日志交叉统计里
              * dir=4 在左转(807)、右转(476)、直行(133) 下都出现过，语义未证实，
              * 拿它当方向会把右转画成直行。 */
-            int direction = guide.fresh() && guide.icon > 0 && guide.icon != 15
+            int direction = (guide.fresh() || hub.navigating()) && guide.icon > 0 && guide.icon != 15
                     ? TrafficSignal.navigationDirection(icon) : TrafficSignal.UNKNOWN;
             setCruise(hub.cruising());
             setSignals(hub.trafficSignals(), direction);

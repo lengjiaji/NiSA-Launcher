@@ -139,7 +139,7 @@ public final class ScenarioEngine {
         }
 
         /* 3 停车暂停音乐：P 挡 + 静止 60 秒 */
-        boolean parked = c.parkState == 1 || (c.speed == 0 && c.acc && !hub.guide.fresh());
+        boolean parked = c.parkState == 1 || (c.speed == 0 && c.acc && !hub.navigating() && !hub.guide.fresh());
         if (on(SCN_PARK_PAUSE) && parked && hub.music.playing) {
             long now = SystemClock.elapsedRealtime();
             if (parkSinceMs == 0) parkSinceMs = now;
